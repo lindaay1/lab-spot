@@ -32,6 +32,7 @@ function startLevel(keep){
  if(!keep)score=0;
  $('overlay').style.display='none';
  $('msg').textContent='Tap the 10 differences in either picture!';
+ resetLabNotes();
  clearInterval(timerId);
  timerId=setInterval(()=>{if(!playing||paused)return;timeLeft--;render();if(timeLeft<=0)gameOver(false);},1000);
  render();
@@ -133,7 +134,7 @@ function doTap(x,y,panel){
  if(!playing||paused)return;
  let hit=-1,best=1e9;
  DIFFS.forEach((d,i)=>{if(found.has(i))return;const dist=Math.hypot(x-d.x,y-d.y);if(dist<d.r&&dist<best){best=dist;hit=i;}});
- if(hit>=0){found.add(hit);hintIdx=-1;wrong=null;score+=100;$('msg').textContent='✅ Found: '+DIFFS[hit].label+' (+100)';beep(880,.12);render();if(found.size===DIFFS.length)levelDone();}
+ if(hit>=0){found.add(hit);hintIdx=-1;wrong=null;score+=100;$('msg').textContent='✅ Found: '+DIFFS[hit].label+' (+100)';beep(880,.12);renderLabNote();render();if(found.size===DIFFS.length)levelDone();}
  else{wrong={x:x,y:y,panel:panel};timeLeft=Math.max(0,timeLeft-5);score=Math.max(0,score-25);$('msg').textContent='❌ Not there — minus 5 seconds!';beep(180,.18,'square');render();setTimeout(()=>{wrong=null;render();},550);if(timeLeft<=0)gameOver(false);}
 }
 function panelTap(e,panel){
@@ -187,6 +188,7 @@ function poseShot(name){
  else if(name==='hint'){level=0;found=new Set([0,1,5]);score=300;timeLeft=78;hints=2;hintIdx=8;}
  else{level=0;found=new Set([0,1,2,5]);score=400;timeLeft=87;hints=3;}
  $('msg').textContent='Tap the 10 differences in either picture!';
+ resetLabNotes();
  render();
 }
 function selftest(){
