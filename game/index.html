@@ -1,0 +1,20 @@
+<!doctype html>
+<html lang="en"><head><meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,maximum-scale=1,user-scalable=no">
+<title>LAB SPOT — Spot the Difference</title>
+<link rel="stylesheet" href="style.css">
+</head><body>
+<header><h1>🧪 LAB SPOT</h1><div class="sub" id="levelName"></div></header>
+<div id="hud"><div class="pill" id="remain"></div><div class="pill" id="timer"></div><div class="pill" id="score"></div><div class="pill" id="hints"></div></div>
+<div id="barWrap"><div id="bar"><div id="barFill"></div></div></div>
+<div id="msg"></div>
+<div id="stage"><div class="panel" id="panelA"></div><div class="panel" id="panelB"></div></div>
+<div id="controls"><button class="alt" id="hintBtn">💡 Hint (H)</button><button class="alt" id="pauseBtn">⏸ Pause (P)</button><button class="alt" id="restartBtn">↺ Restart (R)</button></div>
+<div id="foundList"></div>
+<div class="keys">Keyboard: arrows move the target · Tab switches picture · Enter taps · H hint · R restart · P pause</div>
+<canvas id="confetti"></canvas>
+<div id="overlay"><div class="card" id="ovCard"><div class="trophy" id="ovEmoji"></div><div class="stars" id="ovStars"></div><div class="bigword" id="ovTitle"></div><p id="ovText"></p><div class="scorebox" id="ovScore" style="display:none"></div><button id="ovBtn">Play Again</button></div></div>
+<script src="src/data.js"></script>
+<script src="src/scene.js"></script>
+<script src="src/engine.js"></script>
+</body></html>
